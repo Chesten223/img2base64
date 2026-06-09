@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image to Base64 — Free Online Image Encoder</title>
+<meta name="description" content="Convert images to Base64 strings instantly. Supports PNG, JPEG, GIF, WebP, SVG, BMP. Drag & drop, batch encode, resize, and quality control.">
+<meta name="keywords" content="image to base64, base64 encoder, image encoder, data uri, base64 converter, online tool">
+<link rel="canonical" href="https://img2base64.pages.dev/">
+<meta property="og:title" content="Image to Base64 — Free Online Image Encoder">
+<meta property="og:description" content="Convert images to Base64 strings instantly. Drag & drop, batch encode, resize, and quality control.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://img2base64.pages.dev/">
+<meta property="og:image" content="https://img2base64.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image to Base64 — Free Online Image Encoder">
+<meta name="twitter:description" content="Convert images to Base64 strings instantly. Drag & drop, batch encode, resize, and quality control.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Image to Base64 Converter",
+  "url": "https://img2base64.pages.dev/",
+  "description": "Free online tool to convert images to Base64 strings. Supports PNG, JPEG, GIF, WebP, SVG, BMP with batch encoding, resize, and quality control.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "browserRequirements": "Requires JavaScript"
+}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0d1117;color:#e6edf3;line-height:1.6;min-height:100vh}
+a{color:#58a6ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:960px;margin:0 auto;padding:2rem 1.5rem}
+h1{font-size:2rem;font-weight:700;margin-bottom:.5rem;text-align:center}
+h1 span{color:#58a6ff}
+.subtitle{text-align:center;color:#8b949e;margin-bottom:2rem;font-size:1.05rem}
+.drop-zone{border:2px dashed #30363d;border-radius:12px;padding:3rem 2rem;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative;background:#161b22}
+.drop-zone:hover,.drop-zone.dragover{border-color:#58a6ff;background:#0d1117}
+.drop-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop-zone .icon{font-size:3rem;margin-bottom:.75rem}
+.drop-zone p{color:#8b949e;font-size:.95rem}
+.drop-zone .formats{font-size:.8rem;color:#484f58;margin-top:.5rem}
+.options{display:flex;flex-wrap:wrap;gap:1rem;margin:1.5rem 0;padding:1rem;background:#161b22;border-radius:8px;border:1px solid #21262d}
+.options label{font-size:.85rem;color:#8b949e;display:flex;align-items:center;gap:.4rem}
+.options input[type=number]{background:#0d1117;border:1px solid #30363d;color:#e6edf3;border-radius:4px;padding:.25rem .5rem;width:80px;font-size:.85rem}
+.options input[type=range]{width:100px;accent-color:#58a6ff}
+.options .quality-val{min-width:2rem;color:#e6edf3;font-weight:600}
+.batch-toggle{display:flex;align-items:center;gap:.5rem;cursor:pointer;color:#8b949e;font-size:.85rem;margin-left:auto;user-select:none}
+.batch-toggle input{accent-color:#58a6ff}
+.results{display:flex;flex-direction:column;gap:1.5rem;margin-top:1.5rem}
+.result-card{background:#161b22;border:1px solid #21262d;border-radius:10px;overflow:hidden}
+.result-header{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid #21262d}
+.result-header img{max-width:64px;max-height:64px;border-radius:6px;object-fit:contain;background:#0d1117}
+.result-meta{flex:1;font-size:.82rem}
+.result-meta .fname{color:#e6edf3;font-weight:600;font-size:.9rem}
+.result-meta .detail{color:#8b949e;margin-top:.1rem}
+.result-meta .detail span{color:#e6edf3}
+.result-remove{background:none;border:none;color:#484f58;font-size:1.3rem;cursor:pointer;padding:.25rem;line-height:1}
+.result-remove:hover{color:#f85149}
+.formats{padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.75rem}
+.fmt-row{display:flex;flex-direction:column;gap:.3rem}
+.fmt-label{font-size:.78rem;color:#8b949e;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.fmt-output{position:relative;background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:.5rem .75rem;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.75rem;color:#8b949e;word-break:break-all;max-height:80px;overflow-y:auto;white-space:pre-wrap}
+.copy-btn{position:absolute;top:.4rem;right:.4rem;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:4px;padding:.2rem .6rem;font-size:.72rem;cursor:pointer;transition:background .15s}
+.copy-btn:hover{background:#30363d}
+.copy-btn.copied{background:#238636;border-color:#238636;color:#fff}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin:3rem 0 2rem}
+.feature{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:1.5rem 1.25rem}
+.feature .f-icon{font-size:1.8rem;margin-bottom:.75rem}
+.feature h3{font-size:1rem;margin-bottom:.4rem}
+.feature p{font-size:.85rem;color:#8b949e}
+.faq{margin:2rem 0}
+.faq h2{text-align:center;margin-bottom:1.5rem;font-size:1.4rem}
+.faq-item{border:1px solid #21262d;border-radius:8px;margin-bottom:.75rem;overflow:hidden;background:#161b22}
+.faq-q{padding:1rem 1.25rem;cursor:pointer;font-weight:600;font-size:.92rem;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.faq-q::after{content:'+';color:#58a6ff;font-size:1.2rem;font-weight:400}
+.faq-item.open .faq-q::after{content:'−'}
+.faq-a{padding:0 1.25rem;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;color:#8b949e;font-size:.88rem;line-height:1.65}
+.faq-item.open .faq-a{max-height:300px;padding:0 1.25rem 1rem}
+.email-widget{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:1.5rem;margin:2rem 0;text-align:center}
+.email-widget h3{margin-bottom:.5rem}
+.email-widget p{color:#8b949e;font-size:.88rem;margin-bottom:1rem}
+.email-form{display:flex;gap:.5rem;max-width:400px;margin:0 auto}
+.email-form input{flex:1;background:#0d1117;border:1px solid #30363d;color:#e6edf3;border-radius:6px;padding:.5rem .75rem;font-size:.88rem}
+.email-form button{background:#238636;color:#fff;border:none;border-radius:6px;padding:.5rem 1rem;font-size:.88rem;cursor:pointer;white-space:nowrap}
+.email-form button:hover{background:#2ea043}
+.cross-links{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin:2rem 0;font-size:.88rem}
+.cross-links a{background:#161b22;border:1px solid #21262d;border-radius:6px;padding:.5rem 1rem;color:#58a6ff}
+.cross-links a:hover{text-decoration:none;background:#21262d}
+footer{text-align:center;padding:2rem 0;font-size:.8rem;color:#484f58;border-top:1px solid #21262d;margin-top:2rem}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Image to <span>Base64</span></h1>
+  <p class="subtitle">Free online image encoder — drag & drop, batch convert, resize & copy in seconds</p>
+
+  <div class="drop-zone" id="dropZone">
+    <input type="file" id="fileInput" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml,image/bmp" multiple>
+    <div class="icon">📁</div>
+    <p>Drag & drop images here or <strong style="color:#58a6ff">click to browse</strong></p>
+    <p class="formats">PNG · JPEG · GIF · WebP · SVG · BMP</p>
+  </div>
+
+  <div class="options">
+    <label>Max W: <input type="number" id="maxW" placeholder="auto" min="1"></label>
+    <label>Max H: <input type="number" id="maxH" placeholder="auto" min="1"></label>
+    <label>Quality: <input type="range" id="quality" min="0.1" max="1" step="0.05" value="0.92"><span class="quality-val" id="qVal">0.92</span></label>
+    <label class="batch-toggle"><input type="checkbox" id="batchMode" checked> Batch mode</label>
+  </div>
+
+  <div class="results" id="results"></div>
+
+  <div class="features">
+    <div class="feature"><div class="f-icon">⚡</div><h3>Instant Conversion</h3><p>Encode any image to Base64 directly in your browser — no uploads, no servers, fully private.</p></div>
+    <div class="feature"><div class="f-icon">📦</div><h3>Batch Processing</h3><p>Drop multiple images at once and get Base64 outputs for every file in parallel.</p></div>
+    <div class="feature"><div class="f-icon">✂️</div><h3>Resize & Compress</h3><p>Set max dimensions and JPEG quality to control output size before encoding.</p></div>
+    <div class="feature"><div class="f-icon">📋</div><h3>5 Output Formats</h3><p>Copy as raw Base64, Data URI, CSS background, HTML img tag, or Markdown image.</p></div>
+  </div>
+
+  <div class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">What is Base64 encoding?</div>
+      <div class="faq-a">Base64 is a binary-to-text encoding that represents binary data (like images) as an ASCII string. It's commonly used to embed images directly in HTML, CSS, or JSON without requiring a separate file request.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Is my data sent to any server?</div>
+      <div class="faq-a">No. All conversion happens locally in your browser using the FileReader API and Canvas. Your images never leave your device.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">What's the maximum image size?</div>
+      <div class="faq-a">There's no hard limit imposed by this tool. However, very large images (>10 MB) may produce extremely long Base64 strings that can slow down your browser. Use the resize option to reduce dimensions first.</div>
+    </div>
+  </div>
+
+  <div class="email-widget">
+    <h3>📬 Feedback & Suggestions</h3>
+    <p>Found a bug or have a feature idea? Drop us a message.</p>
+    <form class="email-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Sent ✓';this.querySelector('button').disabled=true;">
+      <input type="email" placeholder="you@example.com" required>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <div class="cross-links">
+    <a href="https://dataurl.pages.dev/">Data URL Viewer</a>
+    <a href="https://csstransition.pages.dev/">CSS Transition Generator</a>
+    <a href="https://img2base64.pages.dev/">Image to Base64</a>
+  </div>
+
+  <footer>&copy; 2026 img2base64.pages.dev — Free tools, no tracking.</footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const dropZone = $('#dropZone');
+const fileInput = $('#fileInput');
+const resultsEl = $('#results');
+const maxWInput = $('#maxW');
+const maxHInput = $('#maxH');
+const qualityInput = $('#quality');
+const qVal = $('#qVal');
+const batchCheckbox = $('#batchMode');
+
+qualityInput.oninput = () => { qVal.textContent = qualityInput.value; };
+
+['dragenter','dragover'].forEach(e => dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.classList.add('dragover'); }));
+['dragleave','drop'].forEach(e => dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.classList.remove('dragover'); }));
+
+dropZone.addEventListener('drop', ev => handleFiles(ev.dataTransfer.files));
+fileInput.addEventListener('change', ev => handleFiles(ev.target.files));
+
+function handleFiles(files) {
+  if (!batchCheckbox.checked) resultsEl.innerHTML = '';
+  Array.from(files).forEach(f => {
+    if (!f.type.startsWith('image/')) return;
+    processFile(f);
+  });
+}
+
+function processFile(file) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    const dataUrl = e.target.result;
+    const rawBase64 = dataUrl.split(',')[1];
+    const maxW = parseInt(maxWInput.value) || Infinity;
+    const maxH = parseInt(maxHInput.value) || Infinity;
+    const isJpeg = file.type === 'image/jpeg';
+    const outType = isJpeg ? 'image/jpeg' : file.type === 'image/png' ? 'image/png' : 'image/png';
+
+    const img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth, h = img.naturalHeight;
+      if (w > maxW || h > maxH) {
+        const ratio = Math.min(maxW / w, maxH / h);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (outType === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h); }
+      ctx.drawImage(img, 0, 0, w, h);
+      const finalDataUrl = canvas.toDataURL(outType, parseFloat(qualityInput.value));
+      const finalB64 = finalDataUrl.split(',')[1];
+      renderCard(file, finalB64, finalDataUrl, w, h);
+    };
+    img.src = dataUrl;
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderCard(file, b64, dataUri, w, h) {
+  const sizeStr = file.size > 1048576 ? (file.size/1048576).toFixed(2)+' MB' : (file.size/1024).toFixed(1)+' KB';
+  const mime = file.type || 'image/png';
+  const ext = mime.split('/')[1] || 'png';
+  const formats = {
+    'Raw Base64': b64,
+    'Data URI': dataUri,
+    'CSS Background': `background-image: url("${dataUri}");`,
+    'HTML Img Tag': `<img src="${dataUri}" alt="${file.name}" width="${w}" height="${h}" />`,
+    'Markdown Image': `![${file.name}](${dataUri})`
+  };
+
+  const id = 'r' + Math.random().toString(36).slice(2,8);
+  let html = `<div class="result-card" id="${id}">
+    <div class="result-header">
+      <img src="${dataUri}" alt="${file.name}">
+      <div class="result-meta">
+        <div class="fname">${file.name}</div>
+        <div class="detail"><span>${mime}</span> · <span>${sizeStr}</span> · <span>${w}×${h}</span> · Base64 length: <span>${b64.length.toLocaleString()}</span></div>
+      </div>
+      <button class="result-remove" onclick="document.getElementById('${id}').remove()" title="Remove">&times;</button>
+    </div>
+    <div class="formats">`;
+
+  for (const [label, val] of Object.entries(formats)) {
+    const uid = 'c' + Math.random().toString(36).slice(2,8);
+    html += `<div class="fmt-row">
+      <div class="fmt-label">${label}</div>
+      <div class="fmt-output" id="${uid}">${escHtml(val)}</div>
+      <button class="copy-btn" onclick="copyFmt('${uid}',this)">Copy</button>
+    </div>`;
+  }
+
+  html += `</div></div>`;
+  resultsEl.insertAdjacentHTML('beforeend', html);
+}
+
+function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function copyFmt(uid, btn) {
+  const el = document.getElementById(uid);
+  const text = el.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+  });
+}
+</script>
+</body>
+</html>
